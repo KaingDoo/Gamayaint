@@ -1,0 +1,85 @@
+/* static/css/dashboard.css */
+
+body {
+    display: flex;
+}
+
+.sidebar {
+    width: 250px;
+    background: var(--dark-color);
+    color: var(--light-color);
+    height: 100vh; /* Ocupa 100% da altura da tela */
+    position: fixed; /* Fica fixo no lugar ao rolar a página */
+    padding-top: 20px;
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-weight: 600;
+}
+
+.sidebar ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.sidebar ul li a {
+    display: block;
+    padding: 15px 25px;
+    color: var(--light-color);
+    text-decoration: none;
+    transition: background-color 0.3s ease, padding-left 0.3s ease;
+}
+
+.sidebar ul li a:hover {
+    background-color: #4a4a4a;
+    padding-left: 30px;
+}
+
+.main-content {
+    margin-left: 250px; /* Libera o espaço ocupado pelo sidebar */
+    padding: 2rem 3rem;
+    width: calc(100% - 250px); /* Ocupa o resto da largura */
+}
+
+.header {
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #ddd;
+}
+
+.header h1 {
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+.widget {
+    background: var(--light-color);
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    margin-bottom: 1.5rem;
+}
+
+.widget h3 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--secondary-color);
+    padding-bottom: 0.5rem;
+}
+
+.widget ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.widget ul li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #eee;
+}
+
+.widget ul li:last-child {
+    border-bottom: none;
+}

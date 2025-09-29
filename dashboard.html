@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - {{ super() }}{% endblock %}
+
+{% block body_content %}
+<header class="header">
+  <h1>Seja bem-vindo(a), {{ current_user.nome }}!</h1>
+    <p>Um resumo do seu dia e suas atividades.</p>
+</header>
+
+<section class="widget">
+    <h3>Atendimentos de Hoje (29 de Setembro de 2025)</h3>
+    <ul>
+        {% for appt in appointments %}
+            <li><strong>{{ appt.time }}</strong> - {{ appt.client }} ({{ appt.therapy }})</li>
+        {% else %}
+            <li>Nenhum atendimento agendado para hoje.</li>
+        {% endfor %}
+    </ul>
+</section>
+
+<section class="widget">
+    <h3>Lembretes Rápidos</h3>
+    <ul>
+        <li>Planejar conteúdo sobre os benefícios da Acupuntura.</li>
+        <li>Enviar mensagem de aniversário para a cliente Joana.</li>
+    </ul>
+</section>
+{% endblock %}

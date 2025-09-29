@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Clientes - {{ super() }}{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/clientes.css') }}">
+{% endblock %}
+
+{% block body_content %}
+<header class="header">
+    <h1>Gerenciamento de Clientes</h1>
+    <a href="{{ url_for('novo_cliente_form') }}" class="btn-primary">Adicionar Novo Cliente</a>
+</header>
+
+<section class="widget">
+    <h3>Todos os Clientes</h3>
+    <table class="tabela-clientes">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Email</th>
+                <th>Telefone</th>
+                <th>Terapia Principal</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for cliente in clientes %}
+            <tr>
+                <td>{{ cliente.nome }}</td>
+                <td>{{ cliente.email }}</td>
+                <td>{{ cliente.telefone }}</td>
+                <td>{{ cliente.terapia_principal }}</td>
+                <td><a href="{{ url_for('detalhe_cliente', client_id=cliente.id) }}">Ver Ficha</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

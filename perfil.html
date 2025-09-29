@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Meu Perfil{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/clientes.css') }}">
+{% endblock %}
+
+{% block body_content %}
+<header class="header">
+    <h1>Meu Perfil</h1>
+</header>
+
+<section class="widget">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+        <h4>Dados Pessoais</h4>
+        <div class="form-group-clientes">
+            <label for="nome">Nome Completo</label>
+            <input type="text" id="nome" name="nome" value="{{ current_user.nome }}" required>
+        </div>
+        <div class="form-group-clientes">
+            <label for="email">Email (para login)</label>
+            <input type="email" id="email" name="email" value="{{ current_user.email }}" required>
+        </div>
+        <div class="form-group-clientes">
+            <label for="telefone">Telefone</label>
+            <input type="tel" id="telefone" name="telefone" value="{{ current_user.telefone or '' }}">
+        </div>
+         <div class="form-group-clientes">
+            <label for="data_nascimento">Data de Nascimento</label>
+            <input type="date" id="data_nascimento" name="data_nascimento" value="{{ current_user.data_nascimento or '' }}">
+        </div>
+        <hr style="margin: 2rem 0;">
+        <h4>Dados Profissionais</h4>
+         <div class="form-group-clientes">
+            <label for="biografia">Biografia Curta / Sobre</label>
+            <textarea id="biografia" name="biografia" rows="4">{{ current_user.biografia or '' }}</textarea>
+        </div>
+         <div class="form-group-clientes">
+            <label for="especialidades">Especialidades (separe por vírgula)</label>
+            <textarea id="especialidades" name="especialidades" rows="3">{{ current_user.especialidades or '' }}</textarea>
+        </div>
+        <hr style="margin: 2rem 0;">
+        <h4>Alterar Senha</h4>
+        <div class="form-group-clientes">
+            <label for="nova_senha">Nova Senha</label>
+            <input type="password" id="nova_senha" name="nova_senha">
+            <small>Deixe em branco para não alterar a senha atual.</small>
+        </div>
+        <button type="submit" class="btn-primary">Salvar Alterações</button>
+    </form>
+</section>
+{% endblock %}

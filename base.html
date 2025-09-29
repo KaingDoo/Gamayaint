@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Gamaya Terapias{% endblock %}</title>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <nav class="sidebar">
+        <h2>Gamaya</h2>
+        <ul>
+            <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+            <li><a href="{{ url_for('listar_clientes') }}">Clientes</a></li>
+            <li><a href="{{ url_for('perfil') }}">Meu Perfil</a></li> 
+            <li><a href="{{ url_for('login') }}">Sair</a></li>
+        </ul>
+    </nav>
+    
+    <main class="main-content">
+        {% block body_content %}{% endblock %}
+    </main>
+
+</body>
+</html>

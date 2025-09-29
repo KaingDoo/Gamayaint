@@ -1,0 +1,31 @@
+/* static/css/base.css */
+
+/* Importa uma fonte elegante do Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+:root {
+    /* Paleta de cores centralizada */
+    --primary-color: #8E44AD; /* Roxo suave */
+    --secondary-color: #f4f4f9; /* Fundo cinza claro */
+    --dark-color: #333;
+    --light-color: #fff;
+    --shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--secondary-color);
+    color: var(--dark-color);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+}

@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Detalhes de {{ cliente.nome }}{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/clientes.css') }}">
+{% endblock %}
+
+{% block body_content %}
+<header class="header">
+    <h1>Hub do Cliente: {{ cliente.nome }}</h1>
+    <div class="header-actions">
+        <a href="{{ url_for('editar_cliente_form', client_id=cliente.id) }}" class="btn-secondary">Editar Cadastro</a>
+        <a href="{{ url_for('listar_clientes') }}" class="btn-primary">Voltar para a Lista</a>
+    </div>
+</header>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert-{{ category }}">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<div class="widgets-container" style="display: flex; gap: 20px;">
+    <div style="flex: 1;">
+        <section class="widget">
+            <h3>Dados Cadastrais</h3>
+            <div class="detalhes-cliente">
+                <p><strong>Email:</strong> {{ cliente.email or 'Não informado' }}</p>
+                <p><strong>Telefone:</strong> {{ cliente.telefone or 'Não informado' }}</p>
+            </div>
+        </section>
+        <section class="widget">
+            <h3>Plano Contratado</h3>
+            <div class="detalhes-cliente">
+                <p><strong>Terapia Principal:</strong> {{ cliente.terapia_principal }}</p>
+                <p><strong>Tipo de Serviço:</strong> {{ cliente.tipo_servico }}</p>
+                <p><strong>Preço:</strong> R$ {{ '%.2f'|format(cliente.preco|float) if cliente.preco else 'Não informado' }}</p>
+            </div>
+        </section>
+    </div>
+
+    <div style="flex: 2;">
+        <section class="widget">
+            <h3>Histórico de Sessões</h3>
+            <table class="tabela-clientes">
+                <thead>
+                    <tr>
+                        <th>Data & Hora</th>
+                        <th>Status</th>
+                        <th style="width: 200px;">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for sessao in cliente.sessions|sort(attribute='data_hora') %}
+                    <tr>
+                        <td>{{ sessao.data_hora.strftime('%d/%m/%Y às %H:%M') if sessao.data_hora else 'Não definido' }}</td>
+                        <td>{{ sessao.status }}</td>
+                        <td>
+                            {% if sessao.status == 'Agendada' %}
+                            <form action="{{ url_for('mudar_status_sessao', sessao_id=sessao.id) }}" method="POST" style="display: inline;">
+                                <input type="hidden" name="novo_status" value="Realizada">
+                                <button type="submit" class="btn-primary btn-small">Marcar como Realizada</button>
+                            </form>
+                            {% elif sessao.status == 'Realizada' %}
+                            <form action="{{ url_for('mudar_status_sessao', sessao_id=sessao.id) }}" method="POST" style="display: inline;">
+                                <input type="hidden" name="novo_status" value="Agendada">
+                                <button type="submit" class="btn-secondary btn-small">Reagendar</button>
+                            </form>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="3">Nenhuma sessão encontrada para este cliente.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+
+        <section class="widget">
+            <h3>Ficha de Anamnese</h3>
+            <a href="#" class="btn-primary disabled-link">Ver / Preencher Ficha (Em Breve)</a>
+        </section>
+    </div>
+</div>
+{% endblock %}

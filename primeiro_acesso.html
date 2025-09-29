@@ -1,0 +1,30 @@
+{% extends "base_form.html" %}
+
+{% block title %}Alterar Senha - {{ super() }}{% endblock %}
+
+{% block body_content %}
+<div class="login-container">
+    <div class="login-box">
+        <h1>Bem-vindo(a)!</h1>
+        <p>Por segurança, por favor, crie uma nova senha para o seu primeiro acesso.</p>
+        
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <p class="flash-error">{{ messages[0] }}</p>
+          {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+            <div class="form-group">
+                <label for="nova_senha">Nova Senha:</label>
+                <input type="password" name="nova_senha" required>
+            </div>
+            <div class="form-group">
+                <label for="confirm_senha">Confirme a Nova Senha:</label>
+                <input type="password" name="confirm_senha" required>
+            </div>
+            <button type="submit" class="btn">Definir Nova Senha</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
